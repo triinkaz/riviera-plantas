@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caçambas entre vizinhos · Riviera Plantas</title>
+  <link rel="icon" href="favicon.svg">
+  <script>try{if(localStorage.getItem("riviera-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+  <link rel="stylesheet" href="styles.css?v=identity-link-1">
+  <link rel="stylesheet" href="radar.css?v=2">
+  <link rel="stylesheet" href="cacambas.css?v=1">
+  <script src="radar-config.js?v=20261102" defer></script>
+  <script src="cacambas.js?v=1" defer></script>
+</head>
+<body class="radar-page cacamba-page">
+  <a class="skip-link" href="#conteudo">Ir para o mural</a>
+  <header class="topbar radar-topbar">
+    <a class="identity" href="./"><span class="identity-mark" aria-hidden="true">R</span><span><strong>Riviera Martim de Sá</strong><small>Plantas dos apartamentos</small></span></a>
+    <nav class="radar-toplinks" aria-label="Outras páginas"><a href="./">Plantas</a><a href="radar.html">Radar Riviera</a></nav>
+  </header>
+  <main id="conteudo" class="radar-main">
+    <section class="radar-hero" aria-labelledby="titulo">
+      <h1 id="titulo">Caçambas entre vizinhos</h1>
+      <p>Sobrou espaço na sua caçamba? Tem entulho para retirar? Combine com os vizinhos quanto cabe e até quando dá para usar.</p>
+      <div class="cacamba-actions">
+        <button type="button" data-create="offer" class="radar-button radar-button--primary" disabled>Tenho espaço</button>
+        <button type="button" data-create="need" class="radar-button" disabled>Preciso de caçamba</button>
+        <a href="#meus" class="radar-button">Meus registros</a>
+      </div>
+      <details class="cacamba-rules">
+        <summary>Como combinar o descarte</summary>
+        <p>Ensace o entulho conforme o manual do condomínio. Confirme com a empresa licenciada e com a administração se o compartilhamento é permitido. Combine material, peso permitido, local e horário pelo WhatsApp antes de levar qualquer saco. Anúncios e volumes são informados pelos próprios participantes.</p>
+        <p>Para pequenas quantidades, confira os materiais aceitos, limites e horários dos <a href="https://www.caraguatatuba.sp.gov.br/pmc/ecopontos/" target="_blank" rel="noopener noreferrer">Ecopontos de Caraguatatuba</a>.</p>
+      </details>
+    </section>
+    <p role="status" id="board-status">Carregando mural…</p>
+    <div class="cacamba-columns">
+      <section aria-labelledby="ofertas"><h2 id="ofertas">Espaço disponível</h2><div id="offer-list" class="cacamba-list"></div></section>
+      <section aria-labelledby="pedidos"><h2 id="pedidos">Vizinhos procurando</h2><div id="need-list" class="cacamba-list"></div></section>
+    </div>
+    <section id="meus" class="cacamba-manage" aria-labelledby="meus-titulo">
+      <h2 id="meus-titulo">Meus registros</h2>
+      <p>O site não envia notificações. Volte aqui para acompanhar respostas e confirmar combinações. Guarde seu código para acessar por outro aparelho.</p>
+      <div id="saved" class="cacamba-actions"></div>
+      <form id="lookup">
+        <label for="code">Código privado</label>
+        <div class="cacamba-actions"><input id="code" name="code" required pattern="[a-fA-F0-9]{32}" maxlength="32" autocomplete="off" spellcheck="false"><button class="radar-button" type="submit">Consultar</button></div>
+      </form>
+      <p id="manage-status" role="status"></p>
+      <div id="manage-result" class="cacamba-list"></div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="publish-form">
+      <div class="cacamba-actions cacamba-dialog-head"><h2 id="editor-title"></h2><button type="button" id="editor-close" class="radar-button">Fechar</button></div>
+      <p id="editor-context"></p>
+      <fieldset id="post-fields" class="cacamba-fields">
+        <legend>Dados do anúncio</legend>
+        <label>Torre<select name="tower" required><option value="">Selecione</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+        <label>Tipo de entulho<select name="material" required><option value="">Selecione</option><option value="minerais">Cerâmica, argamassa ou concreto</option><option value="gesso">Gesso ou drywall</option><option value="madeira">Madeira</option><option value="misturado">Outros ou misturados</option></select></label>
+        <label><span id="date-label">Até que dia?</span><input name="until" type="date" required></label>
+      </fieldset>
+      <label><span id="volume-label">Volume estimado (m³)</span><input name="volume" type="number" inputmode="decimal" min="0.05" max="20" step="0.05" required></label>
+      <small id="volume-help">Exemplo: 5 sacos de 50 L cheios somam cerca de 0,25 m³. Confira também o limite de peso.</small>
+      <label>WhatsApp com DDD<input name="phone" type="tel" autocomplete="tel-national" required maxlength="24" placeholder="(12) 90000-0000"></label>
+      <label class="cacamba-check"><input name="consent" type="checkbox" required> Aceito compartilhar meu WhatsApp apenas com quem eu combinar pelo mural, após a confirmação.</label>
+      <label id="authorization" class="cacamba-check"><input name="authorized" type="checkbox"> Confirmei as condições com a empresa licenciada e com o condomínio. O espaço informado está livre de outros compromissos.</label>
+      <label hidden>Site<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div id="challenge"></div>
+      <button type="submit" class="radar-button radar-button--primary">Enviar</button>
+      <p id="editor-status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
