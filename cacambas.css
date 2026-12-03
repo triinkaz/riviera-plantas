@@ -8,6 +8,7 @@
 .cacamba-card{min-width:0;padding:1rem;border:1px solid var(--radar-edge);border-radius:.5rem;background:var(--radar-surface)}
 .cacamba-card h3,.cacamba-card p{margin:0 0 .55rem}
 .cacamba-card strong{font-size:1.15rem}
+.cacamba-public-contact{margin-top:.65rem}
 .cacamba-manage{border-top:1px solid var(--radar-edge);padding-top:1.5rem}
 .cacamba-page label{display:grid;gap:.35rem}
 .cacamba-page input:not([type=checkbox]),.cacamba-page select{color:inherit;background:var(--radar-surface);border:1px solid var(--radar-edge);min-height:44px;padding:.55rem .6rem;min-width:0;font:inherit}

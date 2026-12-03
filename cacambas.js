@@ -60,6 +60,11 @@
           card.append(node("h3", "Torre " + post.tower), node("strong", volume(post.available) + (kind === "offer" ? " livres" : " ainda necessários")),
             node("p", materials[post.material] + " · até " + dateLabel(post.until_date)),
             button(kind === "offer" ? "Pedir espaço" : "Oferecer espaço", () => openEditor(kind, post)));
+          if (post.public_whatsapp) {
+            const contact = node("div", "", "cacamba-actions cacamba-public-contact");
+            contact.append(whatsapp(post.public_whatsapp, true));
+            card.append(contact);
+          }
           return card;
         }));
         if (!posts.length) list.append(node("p", kind === "offer" ? "Nenhuma oferta com saldo no momento." : "Nenhum pedido em aberto no momento."));
@@ -103,6 +108,7 @@
     byId("editor-context").textContent = post ? "Torre " + post.tower + " · " + materials[post.material] + " · até " + dateLabel(post.until_date) : "";
     const fields = byId("post-fields");
     fields.hidden = fields.disabled = Boolean(post);
+    byId("public-phone").hidden = form.elements.publicPhone.disabled = Boolean(post);
     const requiresAuthorization = post ? kind === "need" : kind === "offer";
     byId("authorization").hidden = !requiresAuthorization;
     form.elements.authorized.required = requiresAuthorization;
@@ -137,7 +143,8 @@
         action: post ? "reply" : "create", postId: post?.id, kind,
         tower: fields.get("tower"), material: fields.get("material"), until: fields.get("until"),
         liters: Math.round(Number(fields.get("volume")) * 1000), phone: fields.get("phone"),
-        consent: fields.has("consent"), authorized: fields.has("authorized"), website: fields.get("website"),
+        consent: fields.has("consent"), publicPhone: fields.has("publicPhone"),
+        authorized: fields.has("authorized"), website: fields.get("website"),
         turnstileToken: challenge === undefined ? undefined : window.turnstile.getResponse(challenge)
       });
       saved.unshift({ code: data.code, label: (post ? "Resposta · " : "") + title(kind) + " · " + dateLabel(post?.until_date || fields.get("until")) });
@@ -156,9 +163,12 @@
     }
   });
 
-  function whatsapp(phone) {
-    const link = node("a", "Combinar pelo WhatsApp", "radar-button");
-    const message = "Olá! Combinamos pelo mural de caçambas do Riviera Plantas. Podemos confirmar o material, o volume, o local e o horário?";
+  function whatsapp(phone, isPublic = false) {
+    const formatted = "(" + phone.slice(0, 2) + ") " + phone.slice(2, 7) + "-" + phone.slice(7);
+    const link = node("a", isPublic ? "WhatsApp " + formatted : "Combinar pelo WhatsApp", "radar-button");
+    const message = isPublic
+      ? "Olá! Vi seu anúncio no mural de caçambas do Riviera Plantas. Podemos conversar sobre o material, o volume e a data?"
+      : "Olá! Combinamos pelo mural de caçambas do Riviera Plantas. Podemos confirmar o material, o volume, o local e o horário?";
     link.href = "https://wa.me/55" + phone + "?text=" + encodeURIComponent(message);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -208,6 +218,13 @@
     }
     const { post, replies } = data;
     const controls = node("div", "", "cacamba-actions");
+    if (!post.closed && Object.hasOwn(post, "public_phone")) {
+      const isPublic = post.public_phone === 1;
+      controls.append(button(isPublic ? "Ocultar meu WhatsApp do mural" : "Mostrar meu WhatsApp no mural", (event) => {
+        if (!isPublic && !confirm("Mostrar seu número de WhatsApp neste anúncio para qualquer pessoa que acesse o mural?")) return;
+        change(event, code, "set-contact-visibility", { publicPhone: !isPublic });
+      }));
+    }
     if (!post.closed) controls.append(button("Encerrar anúncio", (event) => {
       if (confirm("Encerrar e retirar este anúncio do mural?")) change(event, code, "close");
     }));
