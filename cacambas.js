@@ -109,6 +109,7 @@
     const fields = byId("post-fields");
     fields.hidden = fields.disabled = Boolean(post);
     byId("public-phone").hidden = form.elements.publicPhone.disabled = Boolean(post);
+    form.elements.publicPhone.checked = !post;
     const requiresAuthorization = post ? kind === "need" : kind === "offer";
     byId("authorization").hidden = !requiresAuthorization;
     form.elements.authorized.required = requiresAuthorization;
