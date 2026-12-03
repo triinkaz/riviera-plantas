@@ -58,13 +58,15 @@
         list.replaceChildren(...posts.map((post) => {
           const card = node("article", "", "cacamba-card");
           card.append(node("h3", "Torre " + post.tower), node("strong", volume(post.available) + (kind === "offer" ? " livres" : " ainda necessários")),
-            node("p", materials[post.material] + " · até " + dateLabel(post.until_date)),
-            button(kind === "offer" ? "Pedir espaço" : "Oferecer espaço", () => openEditor(kind, post)));
+            node("p", materials[post.material] + " · até " + dateLabel(post.until_date)));
+          const contact = node("div", "", "cacamba-actions cacamba-public-contact");
           if (post.public_whatsapp) {
-            const contact = node("div", "", "cacamba-actions cacamba-public-contact");
             contact.append(whatsapp(post.public_whatsapp, true));
-            card.append(contact);
+          } else {
+            card.append(node("p", "WhatsApp disponível após confirmação pelo morador."));
           }
+          contact.append(button(kind === "offer" ? "Pedir espaço" : "Oferecer espaço", () => openEditor(kind, post)));
+          card.append(contact);
           return card;
         }));
         if (!posts.length) list.append(node("p", kind === "offer" ? "Nenhuma oferta com saldo no momento." : "Nenhum pedido em aberto no momento."));
@@ -106,6 +108,14 @@
     byId("editor-status").textContent = "";
     byId("editor-title").textContent = post ? (kind === "offer" ? "Pedir espaço" : "Oferecer espaço") : (kind === "offer" ? "Tenho espaço" : "Preciso de caçamba");
     byId("editor-context").textContent = post ? "Torre " + post.tower + " · " + materials[post.material] + " · até " + dateLabel(post.until_date) : "";
+    const contact = byId("editor-contact");
+    contact.replaceChildren();
+    contact.hidden = !post;
+    if (post?.public_whatsapp) {
+      contact.append(whatsapp(post.public_whatsapp, true));
+    } else if (post) {
+      contact.append(node("p", "Este morador compartilha o WhatsApp após confirmar a combinação. Envie o formulário e acompanhe em Meus registros."));
+    }
     const fields = byId("post-fields");
     fields.hidden = fields.disabled = Boolean(post);
     byId("public-phone").hidden = form.elements.publicPhone.disabled = Boolean(post);
